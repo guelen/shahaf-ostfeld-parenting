@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>אבא רגוע, גם כשהם לא מקשיבים | וובינר חינמי לאבות עם שחף</title>
+<meta name="description" content="שעה בזום, בחינם, לאבות לילדים בגילאי 6 עד 10: איך להישאר רגוע ולהגיב נכון ברגעים הלחוצים, כשהילדים לא מקשיבים, כשאין זמן וכשהם רבים.">
+<!-- Social share preview (WhatsApp, Facebook): image must be an absolute URL -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://guelen.github.io/shahaf-dads/">
+<meta property="og:title" content="אבא רגוע, גם כשהם לא מקשיבים — וובינר חינמי לאבות">
+<meta property="og:description" content="שעה בזום עם שחף, מאמן הורים. אפשר להשתתף בלי מצלמה.">
+<meta property="og:image" content="https://guelen.github.io/shahaf-dads/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="he_IL">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&amp;family=Frank+Ruhl+Libre:wght@500;700;900&amp;display=swap" rel="stylesheet">
+<style>
+  :root{
+    --night:#1D2740;      /* after-bedtime sky */
+    --night-2:#27345A;
+    --lamp:#F2C14E;       /* warm kitchen lamp */
+    --lamp-soft:#FBEBC2;
+    --paper:#F5F6F3;
+    --ink:#1A1E29;
+    --sage:#5E7A6C;
+    --muted:#5B6172;
+    --line:#D9DCD4;
+    --serif:"Frank Ruhl Libre", "Times New Roman", serif;
+    --sans:"Assistant", "Arial Hebrew", Arial, sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}.shout path{stroke-dashoffset:0}}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:1.125rem;line-height:1.65;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  :focus-visible{outline:3px solid var(--lamp);outline-offset:3px;border-radius:4px}
+  .wrap{width:min(680px,100% - 2.5rem);margin-inline:auto}
+  .n{direction:ltr;unicode-bidi:isolate}
+
+  /* ---------- Hero ---------- */
+  .hero{background:linear-gradient(180deg,#DDE6DD 0%,#E8EDE6 55%,var(--paper) 100%);color:var(--ink);padding:clamp(3rem,8vw,6rem) 0 clamp(3rem,7vw,5rem);position:relative;overflow:hidden}
+  .hero::after{ /* the lamp glow */
+    content:"";position:absolute;inset-inline-start:-12rem;top:-14rem;width:34rem;height:34rem;border-radius:50%;
+    background:radial-gradient(circle,rgba(255,250,236,.85),rgba(255,250,236,0) 65%);pointer-events:none}
+  .hero .wrap{position:relative;z-index:1}
+  /* desktop: Shahaf standing next to the headline, feet on the bottom edge */
+  .hero-photo{display:none}
+  @media (min-width:900px){
+    .hero .wrap{width:min(1080px,100% - 4rem)}
+    .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:3.5rem;align-items:center}
+    .hero-photo{display:block;position:relative;margin:0}
+    .hero-photo::before{content:"";position:absolute;inset:-10% -15% 0;background:radial-gradient(circle at 50% 55%,rgba(255,247,225,.95),rgba(242,193,78,.12) 45%,rgba(242,193,78,0) 64%);pointer-events:none}
+    .hero-photo img{position:relative;display:block;width:100%;height:auto;-webkit-mask-image:linear-gradient(to bottom,#000 78%,transparent);mask-image:linear-gradient(to bottom,#000 78%,transparent)}
+    .hero-photo figcaption{position:absolute;bottom:1.6rem;inset-inline-end:-1rem;background:var(--paper);color:var(--night);font-weight:700;padding:.55rem 1.1rem;border-radius:10px;transform:rotate(-3deg);box-shadow:0 6px 18px rgba(29,39,64,.14);line-height:1.3}
+    .hero-photo figcaption span{display:block;font-weight:400;font-size:.9rem;color:var(--muted)}
+  }
+  .kicker{font-weight:600;color:#3F5E50;margin:0 0 2.25rem;font-size:1rem}
+  .shout{font-family:var(--serif);font-weight:900;font-size:clamp(2.1rem,7vw,3.6rem);line-height:1.1;margin:0;color:#8E978F;position:relative;display:inline-block}
+  .shout svg{position:absolute;inset:auto 0 22% 0;width:100%;height:.5em;overflow:visible}
+  .shout path{stroke:#E5A92A;stroke-width:5;fill:none;stroke-linecap:round;stroke-dasharray:900;stroke-dashoffset:900;animation:strike .9s .5s cubic-bezier(.6,.1,.3,1) forwards}
+  @keyframes strike{to{stroke-dashoffset:0}}
+  h1{font-family:var(--serif);font-weight:700;font-size:clamp(2.3rem,7.5vw,4rem);line-height:1.08;margin:.6rem 0 1.4rem;color:var(--night)}
+  .lede{font-size:clamp(1.15rem,2.6vw,1.3rem);color:#3A4152;max-width:34em;margin:0 0 2rem}
+  .when{display:grid;grid-template-columns:auto 1fr;gap:.35rem 1.25rem;margin:0 0 2.25rem;font-size:1.05rem}
+  .when dt{color:#5E7A6C}
+  .when dd{margin:0;font-weight:600;color:var(--night)}
+  .btn{display:inline-block;background:var(--lamp);color:var(--night);box-shadow:0 4px 14px rgba(229,169,42,.35);font-weight:700;font-size:1.15rem;text-decoration:none;padding:.85rem 1.8rem;border-radius:999px;border:0;cursor:pointer;font-family:inherit}
+  .btn:hover{background:#F6CF70}
+  .reassure{margin:1rem 0 0;color:#5B6172;font-size:.98rem}
+
+  /* ---------- Sections ---------- */
+  section{padding:clamp(3rem,7vw,4.5rem) 0}
+  section + section{border-top:1px solid var(--line)}
+  h2{font-family:var(--serif);font-weight:700;font-size:clamp(1.7rem,4.5vw,2.3rem);line-height:1.2;margin:0 0 1.25rem}
+  p{margin:0 0 1rem}
+  .muted{color:var(--muted)}
+
+  /* moments: a quiet list, not cards */
+  .moments{list-style:none;margin:1.5rem 0 1.75rem;padding:0}
+  .moments li{font-family:var(--serif);font-size:clamp(1.15rem,2.8vw,1.35rem);line-height:1.45;padding:.9rem 0;border-bottom:1px dashed var(--line)}
+  .moments li:last-child{border-bottom:0}
+  .note{background:var(--lamp-soft);padding:1.1rem 1.3rem;border-radius:10px;margin:0}
+
+  .takeaways{margin:1.5rem 0 0;padding:0;list-style:none;display:grid;gap:1.5rem}
+  .takeaways h3{font-size:1.2rem;margin:0 0 .3rem}
+  .takeaways p{margin:0;color:var(--muted)}
+  .takeaways li{padding-inline-start:1.1rem;border-inline-start:4px solid var(--sage)}
+
+  .fit{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:1.25rem}
+  .fit h3{font-size:1.1rem;margin:0 0 .5rem}
+  .fit ul{margin:0;padding-inline-start:1.2rem}
+  .fit li{margin-bottom:.4rem}
+  @media (max-width:560px){.fit{grid-template-columns:1fr}}
+
+  .about{display:grid;grid-template-columns:160px 1fr;gap:1.75rem;align-items:start}
+  /* cut-out photo sitting on the night colour, lit by the lamp */
+  .portrait{display:block;width:160px;height:auto;aspect-ratio:1/1;object-fit:contain;object-position:bottom;border-radius:12px;
+    background:radial-gradient(circle at 50% 45%,rgba(242,193,78,.35),rgba(242,193,78,0) 65%),var(--night)}
+  @media (max-width:560px){.about{grid-template-columns:1fr}.portrait{width:140px}}
+  .video{margin-top:1.5rem;aspect-ratio:16/9;border-radius:12px;background:var(--night);color:#9AA3BD;display:grid;place-items:center;text-align:center;padding:1rem;font-size:.95rem}
+  .quotes{display:grid;gap:1rem;margin-top:1.75rem}
+  .quotes blockquote{margin:0;background:#fff;border:1px solid var(--line);border-inline-start:4px solid var(--lamp);border-radius:10px;padding:1.1rem 1.3rem}
+  .quotes blockquote p{margin:0 0 .6rem}
+  .quotes .who{margin:0;font-weight:700;color:var(--sage)}
+  .todo{background:#FFF4D6;border:1px dashed #C9A23A;color:#6B5410;padding:.15rem .4rem;border-radius:4px;font-size:.92em}
+
+  /* FAQ */
+  details{border-bottom:1px solid var(--line);padding:1rem 0}
+  summary{font-weight:700;cursor:pointer;font-size:1.1rem;list-style:none;display:flex;justify-content:space-between;gap:1rem}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";font-weight:400;color:var(--sage);font-size:1.4rem;line-height:1}
+  details[open] summary::after{content:"−"}
+  details p{margin:.6rem 0 0;color:var(--muted)}
+
+  /* Registration */
+  .register{background:var(--night);color:#EEF0F6}
+  .register h2{color:#fff}
+  form{display:grid;gap:1.1rem;margin-top:1.5rem}
+  label{display:block;font-weight:600;margin-bottom:.35rem}
+  .opt{font-weight:400;color:#9AA3BD}
+  input[type=text],input[type=email],input[type=tel],select,textarea{width:100%;font:inherit;font-size:1.05rem;padding:.7rem .9rem;border-radius:8px;border:1px solid #46527A;background:#FFFFFF;color:var(--ink)}
+  input[type=tel],input[type=email]{direction:ltr;text-align:right}
+  textarea{min-height:5.5rem;resize:vertical}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
+  @media (max-width:560px){.row{grid-template-columns:1fr}}
+  .check{display:flex;gap:.7rem;align-items:flex-start;font-weight:400;font-size:1rem;color:#D3D8E6}
+  .check input{margin-top:.35rem;width:1.1rem;height:1.1rem;accent-color:var(--lamp);flex:none}
+  .fine{font-size:.88rem;color:#9AA3BD;margin:0}
+  .error{color:#FFB4A8;font-size:.95rem;margin:.3rem 0 0;display:none}
+  .invalid + .error{display:block}
+  .thanks{display:none;background:var(--night-2);border-radius:12px;padding:1.5rem 1.6rem;margin-top:1.5rem}
+  .thanks h3{font-family:var(--serif);font-size:1.6rem;margin:0 0 .5rem;color:var(--lamp)}
+
+  footer{padding:2rem 0;font-size:.92rem;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+  <div class="hero-grid">
+  <div class="hero-text">
+    <p class="kicker">וובינר חינמי לאבות לילדים בגילאי <span class="n">6–10</span></p>
+    <p class="shout" aria-label="כמה פעמים אמרתי לך!? (מחוק)">כמה פעמים אמרתי לך!?
+      <svg viewBox="0 0 400 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 14 C 90 4, 180 18, 260 8 S 370 6, 396 10"></path></svg>
+    </p>
+    <h1>אבא רגוע, גם ברגעים הקשים</h1>
+    <p class="lede">שעה אחת בזום עם שחף, מאמן הורים, על הרגעים שבהם הכי קשה להישאר רגוע: הבוקר שבו אין זמן, הריב בין האחים, ה"לא" שהוא/יא לא שומע/ת. איך להציב גבולות בלי כעס, עם סבלנות וחמלה, כלפיהם וכלפי עצמך.</p>
+    <dl class="when">
+      <dt>מתי</dt><dd>יום חמישי, 7.1.2027, 20:30 (שעון ישראל)</dd>
+      <dt>איפה</dt><dd>זום, מכל מקום. הקישור יישלח אחרי ההרשמה</dd>
+      <dt>כמה</dt><dd>חינם</dd>
+    </dl>
+    <a class="btn" href="#register">שמרו לי מקום</a>
+    <p class="reassure">אפשר להשתתף בלי מצלמה ובלי לדבר. רק להקשיב.</p>
+  </div>
+  <figure class="hero-photo">
+    <img src="shahaf.png" width="374" height="374" alt="שחף אוסטפלד, מאמן הורים" fetchpriority="high">
+    <figcaption>שחף אוסטפלד פרנקו<span>מדריך הורים ואבא לשניים</span></figcaption>
+  </figure>
+  </div>
+  </div>
+</header>
+
+<main>
+  <section>
+    <div class="wrap">
+      <h2>נשמע מוכר?</h2>
+      <p class="muted">לפני שבנינו את הוובינר ביקשנו מאבות לספר על הרגעים הקשים:</p>
+      <ul class="moments">
+        <li>קמת מוקדם בשביל עשר הדקות של שקט לפני שכולם יורדים. הפעם הם ירדו מוקדם, התחילו לריב, איבדת את זה. אחר כך, כל היום, תסכול ואכזבה מעצמך.</li>
+        <li>בוקר, הזמן הכי לחוץ ביום, ושוב ויכוח על מה לשים בכריך. הבת לא רוצה שום דבר, אתה מתעצבן ואומר לה שלא תכין לה כלום.</li>
+        <li>הקטן נרדם, התיישבת לאכול, וחשבת שיש לך שעתיים של שקט. פתאום צרחות. שום דבר שניסית לא הרגיע אותו, וכל ניסיון רק הגביר את הבכי. ובראש: למה דווקא עכשיו, בזמן שלי?</li>
+        <li>הקטנה לא מוכנה להתקלח בלי אמא. שעה שלמה היא מבקשת אותה, ובסוף ויתרת.</li>
+      </ul>
+      <p class="note">זה לא אומר שאתה אבא לא טוב. ברגעי לחץ כולנו מגיבים מהר יותר ממה שאנחנו חושבים, והכעס, התסכול וחוסר הסבלנות תופסים את ההגה. לפעמים נדמה שיש רק שתי אפשרויות: לעמוד על שלך ולהיכנס לעוד ריב, או לוותר כדי לשמור על השקט. יש דרך שלישית: להציב גבול ברור, ולהישאר רגוע וקרוב תוך כדי.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>מה תיקחו מהשעה הזאת</h2>
+      <ul class="takeaways">
+        <li>
+          <h3>לזהות את הרגע שלפני הפיצוץ</h3>
+          <p>מה קורה לנו בגוף ובראש רגע לפני שהכעס, הלחץ או חוסר הסבלנות משתלטים, ומה אפשר לעשות בשתי השניות האלה.</p>
+        </li>
+        <li>
+          <h3>גבול ברור כשאין זמן</h3>
+          <p>איך לגרום להם להקשיב עכשיו, בבוקר הלחוץ או ביציאה מהבית, בלי צעקות ובלי משא ומתן שלא נגמר.</p>
+        </li>
+        <li>
+          <h3>להרגיע ריב בין אחים</h3>
+          <p>איך לעצור הסלמה בלי לבחור צד ובלי להוסיף שמן למדורה, גם כשאתה עצמך כבר על הקצה.</p>
+        </li>
+        <li>
+          <h3>חמלה ותיקון, גם כלפי עצמך</h3>
+          <p>לראות מה הילד מרגיש מאחורי ההתנהגות, ולדעת איך חוזרים ומתקנים אחרי רגע שלא הלך כמו שרצית, במקום להישאר עם האשמה.</p>
+        </li>
+      </ul>
+      <p class="muted" style="margin-top:1.75rem">המטרה היא לא להפוך לאבא שלא כועס אף פעם, אלא שיהיו לך יותר כלים לרגעים האלה. וכשאתה מתמודד אחרת, הילדים לומדים ממך איך מתמודדים כשקשה. כלים פרקטיים שאפשר לנסות כבר באותו ערב, לא הרצאה כללית על הורות.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>למי זה מתאים</h2>
+      <div class="fit">
+        <div>
+          <h3>מתאים לך אם</h3>
+          <ul>
+            <li>יש לך ילד או ילדה בגילאי <span class="n">6–10</span></li>
+            <li>אתה מעורב ואכפתי, ובכל זאת ברגעי לחץ מוצא את עצמך כועס או צועק יותר ממה שהיית רוצה</li>
+            <li>אתה רוצה כלים שעובדים, לא עוד תיאוריה</li>
+            <li>אתה בארץ, או בחו"ל באזור זמן קרוב</li>
+          </ul>
+        </div>
+        <div>
+          <h3>פחות מתאים אם</h3>
+          <ul>
+            <li>אתה מחפש טיפול פרטני או מענה למצב חירום. בשביל זה כדאי לפנות אלי באופן אישי.</li>
+            <li>הילדים שלך פעוטות או מתבגרים. חלק מהכלים יעזרו, אבל הדוגמאות יהיו מגילאי <span class="n">6–10</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>מי זה שחף</h2>
+      <div class="about">
+        <img class="portrait" src="shahaf.png" width="374" height="374" alt="שחף, מדריך הורים, בחולצה משובצת" loading="lazy">
+        <div>
+          <p>שחף אוסטפלד הוא מדריך הורים מוסמך, מנחה קבוצות ואבא לשניים. הוא עובד כבר שנים רבות עם ילדים והורים, ומכיר מקרוב גם את הרגעים הקשים של האבהות.</p>
+          <p class="muted">הכשרה בהדרכת הורים ובהנחיית קבוצות ב"בשביל ההורות". תואר שני במדיניות החינוך, בהתמחות בחינוך דמוקרטי, מאוניברסיטת תל אביב. תואר ראשון בחינוך יצירתי מסמינר הקיבוצים.</p>
+          <p>בעבודה שלו הוא נעזר בתקשורת מקרבת, בהבנת רגשות וצרכים ובזיהוי הדפוסים שלנו, ובלי שיפוטיות: אתם כבר עושים עבודה טובה, ואפשר לעשות אותה עוד יותר טוב.</p>
+          <p>ומחוץ להדרכת הורים? הוא גם זמר בלהקת מטאל.</p>
+          <p><span class="todo">רשות: משפט אישי אחד של שחף על רגע שבו גם הוא איבד את זה עם הילדים.</span></p>
+        </div>
+      </div>
+      <div class="video">סרטון היכרות קצר עם שחף (דקה עד דקה וחצי, מצולם בטלפון, בגובה העיניים)<br>מקום להטמעה מיוטיוב או וימאו</div>
+      <!-- Testimonials: ONLY real quotes from Shahaf's past clients, with their written permission. Do not use the research interviews as testimonials. -->
+      <div class="quotes">
+        <blockquote><p>ברצוני להמליץ מכל הלב על שחף כמדריך הורים - עברנו אצלו הדרכה של מספר חודשים שבהם קיבלנו המון מידע מפורט שפתח לנו את הראש ואת המודעות לתהליכים שעומדים בבסיס של חינוך ילדינו. התהליך עצמו והמפגשים היו באווירה הכי נעימה ונינוחה שיש. יש לשחף את היכולת לתת מצד אחד את התחושה הכי נעימה, שמעוררת כנות ומעודדת שיתוף פעולה של כולם,בלי שיפוטיות, ומצד שני לא לוותר על היכולת באמת להעמיק בדברים, ולחלץ תובנות חשובות מהמפגשים, שאותן יישמנו בשטח משבוע לשבוע. אני מאמין שקיבלנו המון כלים במהלך המפגשים הללו, והצלחנו גם כזוג לתאם בינינו את העמדות ולתקשר גם בינינו בצורה הרבה יותר מיטבית.</p><p class="who">מאיה ושחר</p></blockquote>
+        <blockquote><p>שחף הוא אדריכל של מגדלורים. מגדלורים שעוזרים להורים להיזכר, בתוך המרוץ היומיומי, מה חשוב להם בהורות שלהם ומה עוזר להם ליהנות ממנה, גם אם זה כרוך במאמץ. ודווקא כשנדמה לכם ששום הדרכת הורים כבר לא תעזור, דווקא אז תפנו אליו. הוא לא רק יתכנן לכם מגדלור בהתאמה אישית ובקשב מלא לצרכים שלכם ושל הילדים שלכם, אלא גם ידליק את האור. תודה לך, שחף. כולנו בבית מחייכים יותר מאז שהתחלנו את המסע הזה איתך, וזה אומר המון.</p><p class="who">ליאור ודן</p></blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>שאלות שאבות שאלו אותנו</h2>
+      <details>
+        <summary>אני חייב להדליק מצלמה או לדבר?</summary>
+        <p>לא. אפשר להיכנס עם מצלמה כבויה, לשנות את השם שמופיע ופשוט להקשיב. מי שרוצה יוכל לשאול שאלות בצ'אט.</p>
+      </details>
+      <details>
+        <summary>זה באמת בחינם? מה הקאץ'?</summary>
+        <p>בחינם. בסוף הוובינר שחף יספר בכמה דקות על סדנת אבות בתשלום, שלושה מפגשים בקבוצה קטנה, למי שירצה להמשיך. אין שום התחייבות.</p>
+      </details>
+      <details>
+        <summary>תהיה הקלטה?</summary>
+        <p>כן. ההקלטה נשלחת לכל הנרשמים אחרי הוובינר, כך שגם מי שנתקע בהשכבה יוכל לצפות. ההקלטה מתמקדת בשחף. מי שמעדיף לא להופיע בה פשוט משאיר מצלמה כבויה ושואל בצ'אט.</p>
+      </details>
+      <details>
+        <summary><span>הילדים שלי לא בגילאי <span class="n">6–10</span>. שווה לי להגיע?</span></summary>
+        <p>רוב הכלים, כמו עצירה לפני תגובה וגבולות בלי מאבק, מתאימים לכל גיל. הדוגמאות יהיו מגילאי <span class="n">6–10</span>.</p>
+      </details>
+      <details>
+        <summary>בת הזוג שלי יכולה להצטרף?</summary>
+        <p>הוובינר נבנה במיוחד לאבות, ושם גם הכוח שלו. אם היא רוצה לשבת לידך, בשמחה.</p>
+      </details>
+      <details>
+        <summary>אני גר בחו"ל. זה מתאים?</summary>
+        <p>בהחלט, כל עוד השעה מתאימה לך. 20:30 בישראל זה 19:30 במרכז אירופה.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="register" id="register">
+    <div class="wrap">
+      <h2>שמרו לי מקום</h2>
+      <p style="color:#D3D8E6">ממלאים פרטים, ומקבלים מייל עם קישור הזום והוספה ליומן.</p>
+
+      <!--
+        CONNECT THIS FORM: paste the Google Apps Script web app URL (ends in /exec)
+        into data-endpoint. See ../signup-backend/SETUP.md.
+        While empty, the form runs in preview mode and only shows the thank-you state.
+      -->
+      <form id="signup" data-endpoint="https://script.google.com/macros/s/AKfycbxmT747GeI2DqYrZh31US5RtjYmaVTq7K3xU4vDsCHE9oZlmAcDGKKIq_Jm-PvOdelAUQ/exec" novalidate="">
+        <!-- spam trap: hidden from people, bots fill it in -->
+        <div aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap">
+          <label for="website">אתר</label>
+          <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+        </div>
+        <!-- where the visitor came from: filled from ?src=... (or utm_source) in the link -->
+        <input type="hidden" id="source" name="source" value="direct">
+        <div class="row">
+          <div>
+            <label for="name">שם פרטי</label>
+            <input id="name" name="name" type="text" autocomplete="given-name" required="">
+            <p class="error">צריך שם פרטי כדי שנדע איך לפנות אליך.</p>
+          </div>
+          <div>
+            <label for="email">מייל</label>
+            <input id="email" name="email" type="email" autocomplete="email" required="">
+            <p class="error">הכתובת לא נראית תקינה. אליה יישלח קישור הזום.</p>
+          </div>
+        </div>
+        <div class="row">
+          <div>
+            <label for="phone">נייד לתזכורת בוואטסאפ <span class="opt">(רשות)</span></label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="050-0000000">
+          </div>
+          <div>
+            <label for="ages">גילאי הילדים</label>
+            <select id="ages" name="ages">
+              <option value="">בחר</option>
+              <option value="under-6">מתחת לגיל 6</option>
+              <option value="6-10">בין 6 ל־10</option>
+              <option value="over-10">מעל גיל 10</option>
+              <option value="mixed">כמה גילאים</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label for="question">רגע אחד שהיית רוצה שנדבר עליו <span class="opt">(רשות, אנונימי בוובינר)</span></label>
+          <textarea id="question" name="question" placeholder="למשל: הבוקר שלפני בית הספר, ריבים בין האחים, כשהם פשוט לא מקשיבים..."></textarea>
+        </div>
+        <label class="check"><input type="checkbox" name="marketing_consent" value="yes">
+          <span>אשמח לקבל מדי פעם מייל משחף עם טיפים ועדכונים על סדנאות. אפשר להסיר בכל רגע.</span></label>
+        <div>
+          <button class="btn" type="submit">שמרו לי מקום</button>
+        </div>
+        <p class="fine">הפרטים ישמשו לשליחת הקישור והתזכורות לוובינר, במייל ובוואטסאפ. דיוור שיווקי יישלח רק אם סימנת את התיבה. <a href="privacy.html">מדיניות פרטיות</a></p>
+      </form>
+
+      <div class="thanks" id="thanks" role="status" tabindex="-1">
+        <h3>נרשמת, נתראה שם</h3>
+        <p>שלחנו לך מייל עם קישור הזום והוספה ליומן. לא רואה אותו תוך כמה דקות? כדאי לבדוק בתיקיית קידומי מכירות או ספאם.</p>
+        <p style="margin:0">רוצה תזכורת בוואטסאפ? <a href="https://chat.whatsapp.com/XXXXXXXX" class="todo">הצטרפות לקבוצת העדכונים</a> (רק שחף כותב בה)</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p style="margin:0">שחף אוסטפלד, מאמן הורים.</p>
+    <p style="margin:.4rem 0 0"><a href="privacy.html">מדיניות פרטיות</a>&nbsp;&nbsp; <a href="https://www.instagram.com/shahaf.aware.parenting/" target="_blank" rel="noopener">אינסטגרם</a>&nbsp;&nbsp; <a href="https://wa.me/33749294287" target="_blank" rel="noopener">וואטסאפ ליצירת קשר</a></p>
+  </div>
+</footer>
+
+<script>
+  const form = document.getElementById('signup');
+  const thanks = document.getElementById('thanks');
+
+  // Record where the visitor came from, e.g. ?src=fb-dads-group (also accepts utm_source).
+  const qs = new URLSearchParams(location.search);
+  const src = (qs.get('src') || qs.get('utm_source') || '').replace(/[^\w\-.]/g, '').slice(0, 60);
+  if (src) document.getElementById('source').value = src;
+  // Edit mode for Guy and Shahaf: open the page with ?edit (see signup-backend/EDITING.md).
+  if (qs.has('edit')) { const s = document.createElement('script'); s.src = 'edit.js?v=' + Date.now(); document.body.appendChild(s); }
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    let ok = true;
+    for (const id of ['name','email']) {
+      const el = document.getElementById(id);
+      const valid = el.value.trim() && el.checkValidity();
+      el.classList.toggle('invalid', !valid);
+      if (!valid && ok) { el.focus(); ok = false; }
+    }
+    if (!ok) return;
+    const endpoint = form.dataset.endpoint;
+    if (endpoint) {
+      try {
+        // Apps Script reads url-encoded fields into e.parameter.
+        // no-cors: Google redirects the response, so we can't read it; a network error still lands in catch.
+        await fetch(endpoint, { method:'POST', body:new URLSearchParams(new FormData(form)), mode:'no-cors' });
+      } catch (err) {
+        alert('ההרשמה לא נשלחה. כדאי לבדוק את החיבור לאינטרנט ולנסות שוב.');
+        return;
+      }
+    }
+    form.style.display = 'none';
+    thanks.style.display = 'block';
+    thanks.focus();
+  });
+</script>
+</body>
+</html>
