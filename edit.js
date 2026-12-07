@@ -1,6 +1,6 @@
 /*
  * Edit mode for the landing page. Loaded only when the page is opened with ?edit
- * (https://guelen.github.io/shahaf-dads/?edit).
+ * (https://guelen.github.io/shahaf-ostfeld-parenting/?edit).
  *
  * Click any text, type, then "שמירה ופרסום". The changed texts are written into a
  * fresh copy of the page source and sent to the Apps Script, which checks the edit
