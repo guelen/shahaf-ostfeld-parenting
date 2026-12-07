@@ -129,10 +129,21 @@
       });
       const html = '<!doctype html>\n' + doc.documentElement.outerHTML + '\n';
 
-      const res = await fetch(ENDPOINT, { method: 'POST', body: new URLSearchParams({ action: 'publish', key, html }) });
-      const out = await res.json();
+      let out;
+      try {
+        const res = await fetch(ENDPOINT, { method: 'POST', body: new URLSearchParams({ action: 'publish', key, html }) });
+        out = await res.json();
+      } catch (netErr) {
+        // No readable answer: the connection dropped or the browser blocked it. The save may still have gone through.
+        throw new Error('לא התקבלה תשובה מהשרת. ייתכן שהשמירה בכל זאת עברה: חכו דקה, רעננו את הדף ובדקו לפני שמנסים שוב.');
+      }
       if (!out.ok) {
-        throw new Error(out.error === 'wrong password' ? 'הסיסמה לא נכונה' : 'לא פורסם: ' + out.error);
+        const msg = {
+          'wrong password': 'הסיסמה לא נכונה',
+          'busy': 'שמירה אחרת עדיין מתבצעת. נסו שוב בעוד דקה.',
+          'old address': 'זו כתובת ישנה של הדף. ערכו כאן: guelen.github.io/shahaf-ostfeld-parenting/?edit',
+        }[out.error];
+        throw new Error(msg || 'לא פורסם: ' + out.error);
       }
       sessionStorage.setItem('editKey', key);
       // Mirror the removals here too, so a second save in this visit lines up with the new page.
@@ -144,7 +155,9 @@
       updateCount();
       status.textContent = 'פורסם ✓ האתר יתעדכן תוך דקה או שתיים. גיבוי של הגרסה הקודמת נשמר בדרייב.';
     } catch (err) {
-      status.textContent = err.message || 'משהו השתבש. הטקסטים שלך עדיין כאן, אפשר לנסות שוב.';
+      status.textContent = err instanceof TypeError   // e.g. "Failed to fetch" while reading the page
+        ? 'אין חיבור לשרת כרגע. כדאי לבדוק את האינטרנט, לכבות חוסם פרסומות לדף הזה ולנסות שוב. הטקסטים שלך עדיין כאן.'
+        : (err.message || 'משהו השתבש. הטקסטים שלך עדיין כאן, אפשר לנסות שוב.');
       saveBtn.disabled = false;
     }
   });
