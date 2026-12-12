@@ -94,14 +94,14 @@
   .fit li{margin-bottom:.4rem}
   @media (max-width:560px){.fit{grid-template-columns:1fr}}
 
-  .about{display:grid;grid-template-columns:160px 1fr;gap:1.75rem;align-items:start}
-  @media (min-width:900px){.about{grid-template-columns:160px minmax(0,1fr) 230px;--w:min(1000px,100vw - 4rem);width:var(--w);margin-inline:calc((100% - var(--w))/2)}}
+  .about{display:grid;grid-template-columns:1fr;gap:1.75rem;align-items:start}
+  @media (min-width:900px){.about{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3rem;align-items:center;--w:min(1000px,100vw - 4rem);width:var(--w);margin-inline:calc((100% - var(--w))/2)}}
   /* cut-out photo sitting on the night colour, lit by the lamp */
   .portrait{display:block;width:160px;height:auto;aspect-ratio:1/1;object-fit:contain;object-position:bottom;border-radius:12px;
     background:radial-gradient(circle at 50% 45%,rgba(242,193,78,.35),rgba(242,193,78,0) 65%),var(--night)}
   @media (max-width:560px){.about{grid-template-columns:1fr}.portrait{width:140px}}
   .video{margin:1.5rem auto 0;width:min(100%,340px);aspect-ratio:9/16;border-radius:12px;overflow:hidden;background:var(--night)}
-  @media (min-width:900px){.video{margin:0;width:230px}}
+  @media (min-width:900px){.video{margin:0;width:100%;max-width:420px;justify-self:center}}
   .video iframe{display:block;width:100%;height:100%;border:0}
   .quotes{display:grid;gap:1rem;margin-top:1.75rem}
   .quotes blockquote{margin:0;background:#fff;border:1px solid var(--line);border-inline-start:4px solid var(--lamp);border-radius:10px;padding:1.1rem 1.3rem}
@@ -235,7 +235,6 @@
     <div class="wrap">
       <h2>קצת עלי</h2>
       <div class="about">
-        <img class="portrait" src="shahaf.png" width="374" height="374" alt="שחף, מדריך הורים, בחולצה משובצת" loading="lazy">
         <div>
           <p>אני מדריך הורים מוסמך, מנחה קבוצות ואבא לשניים. אני עובד כבר שנים רבות עם ילדים והורים, ומכיר מקרוב גם את הרגעים הקשים של האבהות.</p>
           <p class="muted">הכשרה בהדרכת הורים ובהנחיית קבוצות ב"בשביל ההורות". תואר שני במדיניות החינוך, בהתמחות בחינוך דמוקרטי, מאוניברסיטת תל אביב. תואר ראשון בחינוך יצירתי מסמינר הקיבוצים.</p>
