@@ -195,17 +195,20 @@
   .wa-float svg{width:30px;height:30px}
   footer{padding:2rem 0;font-size:.92rem;color:var(--muted)}
 
-  /* ---------- Mobile section menu ---------- */
-  .jump{display:none}
+  /* ---------- Section menu (sticky top bar, all screen sizes) ---------- */
   section[id]{scroll-margin-top:4rem}
-  @media (max-width:700px){
-    .jump{display:block;position:sticky;top:0;z-index:40;background:rgba(245,246,243,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-    .jump-list{display:flex;gap:.5rem;align-items:center;overflow-x:auto;padding:.55rem 1rem;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-    .jump-list::-webkit-scrollbar{display:none}
-    .jump a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 1rem;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--night);font-size:1rem;font-weight:700;text-decoration:none;white-space:nowrap}
-    .jump a[aria-current="true"]{background:var(--night);border-color:var(--night);color:#fff}
-    .jump a.jump-cta{background:var(--lamp);border-color:var(--lamp);color:var(--night)}
-    .jump a.jump-cta[aria-current="true"]{background:var(--night);border-color:var(--night);color:var(--lamp)}
+  .jump{position:sticky;top:0;z-index:40;background:rgba(245,246,243,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .jump-list{display:flex;gap:.5rem;align-items:center;overflow-x:auto;padding:.55rem 1rem;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .jump-list::-webkit-scrollbar{display:none}
+  .jump a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 1rem;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--night);font-size:1rem;font-weight:700;text-decoration:none;white-space:nowrap}
+  .jump a:hover{border-color:var(--night)}
+  .jump a[aria-current="true"]{background:var(--night);border-color:var(--night);color:#fff}
+  .jump a.jump-cta{background:var(--lamp);border-color:var(--lamp);color:var(--night)}
+  .jump a.jump-cta:hover{background:#F6CF70}
+  .jump a.jump-cta[aria-current="true"]{background:var(--night);border-color:var(--night);color:var(--lamp)}
+  @media (min-width:700px){
+    .jump-list{justify-content:center;gap:.75rem}
+    .jump a{padding:0 1.25rem}
   }
 </style>
 </head>
