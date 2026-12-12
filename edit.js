@@ -8,7 +8,7 @@
  */
 (() => {
   const ENDPOINT = document.getElementById('signup').dataset.endpoint;
-  const SEL = 'h1,h2,h3,p,li,dt,dd,summary,figcaption,label,.btn,.video';
+  const SEL = 'h1,h2,h3,p,li,dt,dd,summary,figcaption,label,.btn';
 
   // The same list, in the same order, for the live page and for a freshly parsed copy of the source.
   function editables(root) {
