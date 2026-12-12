@@ -81,7 +81,18 @@
   .moments{list-style:none;margin:1.5rem 0 1.75rem;padding:0}
   .moments li{font-family:var(--serif);font-size:clamp(1.15rem,2.8vw,1.35rem);line-height:1.45;padding:.9rem 0;border-bottom:1px dashed var(--line)}
   .moments li:last-child{border-bottom:0}
-  .note{background:var(--lamp-soft);padding:1.1rem 1.3rem;border-radius:10px;margin:0}
+  /* The turn: reassurance -> false choice -> the third way */
+  .turn{margin:2.75rem 0 0;padding:clamp(1.75rem,5vw,2.75rem) clamp(1.4rem,5vw,2.75rem);border-radius:18px;color:#DDE2EE;
+    background:radial-gradient(circle at 85% 0%,rgba(242,193,78,.28),rgba(242,193,78,0) 55%),var(--night);box-shadow:0 18px 40px rgba(29,39,64,.18)}
+  .turn p{margin:0}
+  .turn-lead{font-family:var(--serif);font-weight:700;font-size:clamp(1.6rem,4.6vw,2.2rem);line-height:1.2;color:#fff;margin-bottom:1rem!important}
+  .turn-body{font-size:1.1rem;line-height:1.7;color:#C9D0E2}
+  .turn-ask{margin-top:1.4rem!important;font-weight:600;color:#fff}
+  .turn-options{list-style:none;margin:.75rem 0 0;padding:0;display:grid;gap:.6rem}
+  .turn-options li{padding:.65rem 1rem;border:1px solid #3B4870;border-radius:10px;color:#9AA3BD;text-decoration:line-through;text-decoration-color:rgba(154,163,189,.55)}
+  .turn-third{margin-top:1.6rem!important;padding:1.1rem 1.25rem;border-radius:12px;background:var(--lamp);color:var(--night);
+    font-family:var(--serif);font-weight:700;font-size:clamp(1.25rem,3.4vw,1.5rem);line-height:1.35;box-shadow:0 6px 22px rgba(242,193,78,.3)}
+  .turn-third span{display:block;font-family:var(--sans);font-size:.95rem;font-weight:700;letter-spacing:.02em;margin-bottom:.2rem;color:#5A4410}
 
   .takeaways{margin:1.5rem 0 0;padding:0;list-style:none;display:grid;gap:1.5rem}
   .takeaways h3{font-size:1.2rem;margin:0 0 .3rem}
@@ -187,7 +198,16 @@
         <li>הקטן נרדם, התיישבת לאכול, וחשבת שיש לך שעתיים של שקט. פתאום צרחות. שום דבר שניסית לא הרגיע אותו, וכל ניסיון רק הגביר את הבכי. ובראש: למה דווקא עכשיו, בזמן שלי?</li>
         <li>הקטנה לא מוכנה להתקלח בלי אמא. שעה שלמה היא מבקשת אותה, ובסוף ויתרת.</li>
       </ul>
-      <p class="note">זה לא אומר שאתה אבא לא טוב. ברגעי לחץ כולנו מגיבים מהר יותר ממה שאנחנו חושבים, והכעס, התסכול וחוסר הסבלנות תופסים את ההגה. לפעמים נדמה שיש רק שתי אפשרויות: לעמוד על שלך ולהיכנס לעוד ריב, או לוותר כדי לשמור על השקט. יש דרך שלישית: להציב גבול ברור, ולהישאר רגוע וקרוב תוך כדי.</p>
+      <div class="turn">
+        <p class="turn-lead">זה לא אומר שאתה אבא לא טוב.</p>
+        <p class="turn-body">ברגעי לחץ כולנו מגיבים מהר יותר ממה שאנחנו חושבים, והכעס, התסכול וחוסר הסבלנות תופסים את ההגה.</p>
+        <p class="turn-ask">לפעמים נדמה שיש רק שתי אפשרויות:</p>
+        <ul class="turn-options">
+          <li>לעמוד על שלך ולהיכנס לעוד ריב</li>
+          <li>או לוותר כדי לשמור על השקט</li>
+        </ul>
+        <p class="turn-third"><span>יש דרך שלישית:</span> להציב גבול ברור, ולהישאר רגוע וקרוב תוך כדי.</p>
+      </div>
     </div>
   </section>
 
