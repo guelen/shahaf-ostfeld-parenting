@@ -194,9 +194,32 @@
   .wa-float:hover{background:#3EE07C}
   .wa-float svg{width:30px;height:30px}
   footer{padding:2rem 0;font-size:.92rem;color:var(--muted)}
+
+  /* ---------- Mobile section menu ---------- */
+  .jump{display:none}
+  section[id]{scroll-margin-top:4rem}
+  @media (max-width:700px){
+    .jump{display:block;position:sticky;top:0;z-index:40;background:rgba(245,246,243,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+    .jump-list{display:flex;gap:.5rem;align-items:center;overflow-x:auto;padding:.55rem 1rem;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+    .jump-list::-webkit-scrollbar{display:none}
+    .jump a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 1rem;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--night);font-size:1rem;font-weight:700;text-decoration:none;white-space:nowrap}
+    .jump a[aria-current="true"]{background:var(--night);border-color:var(--night);color:#fff}
+    .jump a.jump-cta{background:var(--lamp);border-color:var(--lamp);color:var(--night)}
+    .jump a.jump-cta[aria-current="true"]{background:var(--night);border-color:var(--night);color:var(--lamp)}
+  }
 </style>
 </head>
 <body>
+
+<nav class="jump" aria-label="ניווט מהיר בדף">
+  <div class="jump-list">
+    <a class="jump-cta" href="#register">הרשמה חינם</a>
+    <a href="#takeaways">מה נלמד</a>
+    <a href="#fit">למי זה מיועד</a>
+    <a href="#about">על שחף</a>
+    <a href="#faq">שאלות נפוצות</a>
+  </div>
+</nav>
 
 <header class="hero">
   <div class="wrap">
@@ -226,7 +249,7 @@
 </header>
 
 <main>
-  <section>
+  <section id="familiar">
     <div class="wrap">
       <h2>נשמע מוכר?</h2>
       <p class="muted">לפני שבנינו את הוובינר ביקשנו מאבות לספר על הרגעים הקשים:</p>
@@ -250,7 +273,7 @@
     </div>
   </section>
 
-  <section>
+  <section id="takeaways">
     <div class="wrap">
       <h2 class="takeaways-title">מה תיקחו מהשעה הזאת</h2>
       <ul class="takeaways">
@@ -272,7 +295,7 @@
     </div>
   </section>
 
-  <section>
+  <section id="fit">
     <div class="wrap">
       <h2>למי זה מתאים</h2>
       <div class="fit">
@@ -297,7 +320,7 @@
     </div>
   </section>
 
-  <section>
+  <section id="about">
     <div class="wrap">
       <h2>קצת עלי</h2>
       <div class="about">
@@ -337,7 +360,7 @@
     </div>
   </section>
 
-  <section>
+  <section id="faq">
     <div class="wrap">
       <h2>שאלות שאבות שאלו אותנו</h2>
       <details>
@@ -496,11 +519,20 @@ document.getElementById('q-next').onclick=function(){go(1)};
 document.getElementById('q-prev').onclick=function(){go(-1)};})();
 </script>
 
-
-
-
-
-
+<script>
+(function(){var nav=document.querySelector('.jump');if(!nav)return;
+var links={};nav.querySelectorAll('a').forEach(function(a){links[a.getAttribute('href').slice(1)]=a});
+var list=nav.querySelector('.jump-list');
+function mark(id){Object.keys(links).forEach(function(k){if(k===id)links[k].setAttribute('aria-current','true');else links[k].removeAttribute('aria-current')});
+  var a=links[id];if(a&&getComputedStyle(nav).display!=='none'){list.scrollTo({left:a.offsetLeft-(list.clientWidth-a.offsetWidth)/2,behavior:'smooth'});}}
+var ids=Object.keys(links),cur='',tick=false;
+function update(){tick=false;var line=Math.min(innerHeight*.4,300),id='',best=-1e9;
+  for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);if(!el)continue;var t=el.getBoundingClientRect().top;if(t<=line&&t>best){best=t;id=ids[i];}}
+  if(id!==cur){cur=id;mark(id)}}
+addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(update)}},{passive:true});
+addEventListener('resize',update);update();
+})();
+</script>
 
 
 </body></html>
