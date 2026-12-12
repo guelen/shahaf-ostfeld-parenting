@@ -103,10 +103,18 @@
     font-weight:700;font-size:clamp(1.25rem,3.4vw,1.5rem);line-height:1.35;box-shadow:0 6px 22px rgba(242,193,78,.3)}
   .turn-third span{display:block;font-family:var(--sans);font-size:.95rem;font-weight:700;letter-spacing:.02em;margin-bottom:.2rem;color:#5A4410}
 
-  .takeaways{margin:1.5rem 0 0;padding:0;list-style:none;display:grid;gap:1.5rem}
-  .takeaways h3{font-size:1.2rem;margin:0 0 .3rem}
-  .takeaways p{margin:0;color:var(--muted)}
-  .takeaways li{padding-inline-start:1.1rem;border-inline-start:4px solid var(--sage)}
+  .takeaways{margin:2rem 0 0;padding:0;list-style:none;display:grid;gap:2.5rem;counter-reset:step}
+  .takeaways li{counter-increment:step;display:grid;grid-template-columns:3rem 1fr;column-gap:1.25rem;align-items:start}
+  .takeaways li::before{content:counter(step);grid-row:1 / span 2;width:3rem;height:3rem;border-radius:50%;background:var(--sage);color:#fff;font-weight:700;font-size:1.35rem;line-height:3rem;text-align:center}
+  .takeaways h3{font-size:1.25rem;line-height:1.3;margin:.35rem 0 .5rem}
+  .takeaways p{margin:0;color:var(--muted);line-height:1.7}
+  @media (max-width:560px){
+    .takeaways-title{text-align:center}
+    .takeaways{gap:2.75rem}
+    .takeaways li{display:block;text-align:center}
+    .takeaways li::before{display:block;margin:0 auto 1rem}
+    .takeaways h3{margin-top:0}
+  }
 
   .fit{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:1.25rem}
   .fit h3{font-size:1.1rem;margin:0 0 .5rem}
@@ -243,7 +251,7 @@
 
   <section>
     <div class="wrap">
-      <h2>מה תיקחו מהשעה הזאת</h2>
+      <h2 class="takeaways-title">מה תיקחו מהשעה הזאת</h2>
       <ul class="takeaways">
         <li>
           <h3>לזהות את הרגע שלפני הפיצוץ</h3>
@@ -253,7 +261,6 @@
           <h3>גבול ברור כשאין זמן</h3>
           <p>איך לגרום להם להקשיב עכשיו, בבוקר הלחוץ או ביציאה מהבית, בלי צעקות ובלי משא ומתן שלא נגמר.</p>
         </li>
-        <li><h3><br></h3></li>
         <li>
           <h3>חמלה ותיקון, גם כלפי עצמך</h3>
           <p>לראות מה הילד מרגיש מאחורי ההתנהגות, ולדעת איך חוזרים ומתקנים אחרי רגע שלא הלך כמו שרצית, במקום להישאר עם האשמה.</p>
