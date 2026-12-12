@@ -17,7 +17,7 @@
     return all.filter(el => !all.some(o => o !== el && o.contains(el)));
   }
 
-  const els = editables(document.body);
+  let els = editables(document.body);
   let original = els.map(el => clean(el));
 
   // ---------- look ----------
@@ -35,18 +35,27 @@
     #edit-bar button[disabled]{opacity:.5;cursor:default}
     #edit-bar a{color:#C9D0E2}
     #edit-status{min-width:12rem}
+    #edit-bar #edit-add{background:transparent;color:#F2C14E;border:1.5px solid #F2C14E}
+    #edit-bar label{display:none;align-items:center;gap:.4rem;max-width:26rem;font-size:.9rem}
+    #edit-bar.has-new label{display:flex}
+    blockquote[data-new]{position:relative;outline:2px solid #E5A92A;outline-offset:2px}
+    blockquote[data-new] [data-ed]:empty::before{content:attr(data-ph);color:#8a8f9c;font-weight:400}
+    blockquote[data-new] .rm{position:absolute;top:.3rem;inset-inline-end:.4rem;border:0;background:#fff;color:#a33;
+      font:inherit;font-size:.8rem;cursor:pointer;border-radius:999px;padding:.1rem .6rem;box-shadow:0 0 0 1px #d9c2c2}
     body{padding-bottom:5rem}`;
   document.head.appendChild(css);
 
   // ---------- make texts editable ----------
-  els.forEach((el, i) => {
+  function makeEditable(el, i) {
     el.contentEditable = 'true';
     el.dataset.ed = i;
     el.addEventListener('input', () => {
-      el.classList.toggle('changed', clean(el) !== original[els.indexOf(el)]);
+      const k = els.indexOf(el);
+      if (k >= 0) el.classList.toggle('changed', clean(el) !== original[k]);
       updateCount();
     });
-  });
+  }
+  els.forEach(makeEditable);
   document.addEventListener('keydown', e => {
     if (e.key === 'Enter' && e.target.closest && e.target.closest('[data-ed]')) e.preventDefault(); // one line per text
   });
@@ -71,6 +80,8 @@
     <span><b>מצב עריכה</b>: לוחצים על טקסט ומשנים.</span>
     <span id="edit-count">אין שינויים</span>
     <input id="edit-key" type="password" placeholder="סיסמת עריכה" autocomplete="current-password">
+    <button id="edit-add" type="button">＋ הוספת המלצה</button>
+    <label><input id="edit-ok" type="checkbox"> יש לי אישור בכתב מהממליצים להציג את ההמלצה עם השם</label>
     <button id="edit-save" type="button" disabled>שמירה ופרסום</button>
     <span id="edit-status" role="status"></span>
     <a href="./">יציאה</a>`;
@@ -88,21 +99,45 @@
     c.querySelectorAll('[contenteditable], [data-ed]').forEach(n => { n.removeAttribute('contenteditable'); n.removeAttribute('data-ed'); });
     return c.innerHTML.replace(/<br\s*\/?>$/i, '').replace(/(?:&nbsp;| |\s){2,}/g, ' ').trim();
   }
+  const quotes = document.getElementById('quotes');
+  const added = () => [...quotes.querySelectorAll('blockquote[data-new]')];
+  const okBox = bar.querySelector('#edit-ok');
+  bar.querySelector('#edit-add').addEventListener('click', () => {
+    const bq = document.createElement('blockquote');
+    bq.dataset.new = '1';
+    bq.innerHTML = '<p></p><p class="who"></p><button type="button" class="rm" contenteditable="false">הסרה</button>';
+    const [txt, who] = bq.querySelectorAll('p');
+    txt.dataset.ph = 'כאן כותבים את ההמלצה…'; who.dataset.ph = 'שם הממליצים (למשל: דנה ואבי)';
+    [txt, who].forEach(p => makeEditable(p, 'new'));
+    bq.querySelector('.rm').addEventListener('click', () => { bq.remove(); updateCount(); });
+    quotes.appendChild(bq);
+    bq.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    txt.focus();
+    updateCount();
+  });
+  okBox.addEventListener('change', updateCount);
   function changedIdx() {
     return els.map((el, i) => clean(el) !== original[i] ? i : -1).filter(i => i >= 0);
   }
   function updateCount() {
-    const n = changedIdx().length;
-    bar.querySelector('#edit-count').textContent = n ? (n === 1 ? 'טקסט אחד שונה' : n + ' טקסטים שונו') : 'אין שינויים';
-    saveBtn.disabled = !n;
+    const a = added().length, n = changedIdx().length;
+    bar.classList.toggle('has-new', a > 0);
+    const parts = [];
+    if (n) parts.push(n === 1 ? 'טקסט אחד שונה' : n + ' טקסטים שונו');
+    if (a) parts.push(a === 1 ? 'המלצה חדשה אחת' : a + ' המלצות חדשות');
+    bar.querySelector('#edit-count').textContent = parts.join(', ') || 'אין שינויים';
+    saveBtn.disabled = !(n || a);
   }
-  window.addEventListener('beforeunload', e => { if (changedIdx().length) { e.preventDefault(); e.returnValue = ''; } });
+  window.addEventListener('beforeunload', e => { if (changedIdx().length || added().length) { e.preventDefault(); e.returnValue = ''; } });
 
   // ---------- save + publish ----------
   saveBtn.addEventListener('click', async () => {
     const key = keyInput.value.trim();
     if (!key) { status.textContent = 'צריך להקליד את סיסמת העריכה'; keyInput.focus(); return; }
     const idx = changedIdx();
+    const fresh = added().map(b => { const [t, w] = b.querySelectorAll('p'); return { t: t.textContent.replace(/\s+/g, ' ').trim(), w: w.textContent.replace(/\s+/g, ' ').trim() }; });
+    if (fresh.some(f => !f.t || !f.w)) { status.textContent = 'בכל המלצה חדשה צריך גם טקסט וגם שם (או ללחוץ "הסרה")'; return; }
+    if (fresh.length && !okBox.checked) { status.textContent = 'אפשר להוסיף המלצה רק עם אישור בכתב מהממליצים. סמנו את התיבה לאישור.'; return; }
     saveBtn.disabled = true;
     status.textContent = 'שומר ומפרסם…';
     try {
@@ -127,6 +162,17 @@
         const h = clean(els[i]);
         if (h.replace(/&nbsp;|<br\s*\/?>/g, '').trim()) targets[i].innerHTML = h; else targets[i].remove();
       });
+      // New testimonials go at the end of the carousel, as plain text (never raw HTML).
+      if (fresh.length) {
+        const q = doc.getElementById('quotes');
+        if (!q) throw new Error('לא מצאתי את אזור ההמלצות בדף');
+        fresh.forEach(f => {
+          const b = doc.createElement('blockquote');
+          const p = doc.createElement('p'); p.textContent = f.t;
+          const w = doc.createElement('p'); w.className = 'who'; w.textContent = f.w;
+          b.append(p, w); q.append(b);
+        });
+      }
       const html = '<!doctype html>\n' + doc.documentElement.outerHTML + '\n';
 
       let out;
@@ -150,6 +196,11 @@
       for (let i = els.length - 1; i >= 0; i--) {
         if (!clean(els[i]).replace(/&nbsp;|<br\s*\/?>/g, '').trim()) { els[i].remove(); els.splice(i, 1); }
       }
+      // Saved testimonials become normal editable texts (same order as in the saved page).
+      added().forEach(b => { b.removeAttribute('data-new'); b.querySelector('.rm').remove(); b.querySelectorAll('[data-ph]').forEach(p => p.removeAttribute('data-ph')); });
+      okBox.checked = false;
+      els = editables(document.body);
+      els.forEach((el, i) => { if (!el.hasAttribute('contenteditable') || el.dataset.ed === 'new') makeEditable(el, i); else el.dataset.ed = i; });
       original = els.map(el => clean(el));
       els.forEach(el => el.classList.remove('changed'));
       updateCount();
