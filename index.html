@@ -131,8 +131,13 @@
   .creds strong{display:block;color:var(--ink)}
   .video iframe{display:block;width:100%;height:100%;border:0}
   .quotes-title{font-weight:700;font-size:clamp(1.3rem,3.5vw,1.6rem);line-height:1.25;margin:2.5rem 0 1rem}
-  .quotes{display:grid;gap:1rem;margin-top:0}
-  .quotes blockquote{margin:0;background:#fff;border:1px solid var(--line);border-inline-start:4px solid var(--lamp);border-radius:10px;padding:1.1rem 1.3rem}
+  .quotes-wrap{position:relative}
+  .quotes{display:flex;gap:1rem;margin-top:0;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:.25rem}
+  .quotes::-webkit-scrollbar{display:none}
+  .quotes blockquote{flex:0 0 min(88%,34rem);scroll-snap-align:start;margin:0;background:#fff;border:1px solid var(--line);border-inline-start:4px solid var(--lamp);border-radius:10px;padding:1.1rem 1.3rem;font-size:.95rem;line-height:1.6}
+  .quotes-nav{display:flex;justify-content:center;gap:.6rem;margin-top:.75rem}
+  .quotes-nav button{width:2.5rem;height:2.5rem;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--sage);font-size:1.2rem;line-height:1;cursor:pointer}
+  .quotes-nav button:hover{border-color:var(--sage)}
   .quotes blockquote p{margin:0 0 .6rem}
   .quotes .who{margin:0;font-weight:700;color:var(--sage)}
   .todo{background:#FFF4D6;border:1px dashed #C9A23A;color:#6B5410;padding:.15rem .4rem;border-radius:4px;font-size:.92em}
@@ -300,9 +305,12 @@
       </div>
       <!-- Testimonials: ONLY real quotes from Shahaf's past clients, with their written permission. Do not use the research interviews as testimonials. -->
       <h3 class="quotes-title">מה הורים אומרים על ההדרכה</h3>
-      <div class="quotes">
+      <div class="quotes-wrap">
+      <div class="quotes" id="quotes" tabindex="0" aria-label="המלצות">
         <blockquote><p>ברצוני להמליץ מכל הלב על שחף כמדריך הורים - עברנו אצלו הדרכה של מספר חודשים שבהם קיבלנו המון מידע מפורט שפתח לנו את הראש ואת המודעות לתהליכים שעומדים בבסיס של חינוך ילדינו. התהליך עצמו והמפגשים היו באווירה הכי נעימה ונינוחה שיש. יש לשחף את היכולת לתת מצד אחד את התחושה הכי נעימה, שמעוררת כנות ומעודדת שיתוף פעולה של כולם,בלי שיפוטיות, ומצד שני לא לוותר על היכולת באמת להעמיק בדברים, ולחלץ תובנות חשובות מהמפגשים, שאותן יישמנו בשטח משבוע לשבוע. אני מאמין שקיבלנו המון כלים במהלך המפגשים הללו, והצלחנו גם כזוג לתאם בינינו את העמדות ולתקשר גם בינינו בצורה הרבה יותר מיטבית.</p><p class="who">מאיה ושחר</p></blockquote>
         <blockquote><p>שחף הוא אדריכל של מגדלורים. מגדלורים שעוזרים להורים להיזכר, בתוך המרוץ היומיומי, מה חשוב להם בהורות שלהם ומה עוזר להם ליהנות ממנה, גם אם זה כרוך במאמץ. ודווקא כשנדמה לכם ששום הדרכת הורים כבר לא תעזור, דווקא אז תפנו אליו. הוא לא רק יתכנן לכם מגדלור בהתאמה אישית ובקשב מלא לצרכים שלכם ושל הילדים שלכם, אלא גם ידליק את האור. תודה לך, שחף. כולנו בבית מחייכים יותר מאז שהתחלנו את המסע הזה איתך, וזה אומר המון.</p><p class="who">ליאור ודן</p></blockquote>
+      </div>
+      <div class="quotes-nav"><button type="button" id="q-next" aria-label="המלצה הבאה">→</button><button type="button" id="q-prev" aria-label="המלצה קודמת">←</button></div>
       </div>
       <p class="cta"><a class="btn" href="#register">להירשם לוובינר בחינם</a></p>
     </div>
@@ -455,4 +463,10 @@
 
 
 
+<script>
+(function(){var q=document.getElementById('quotes');if(!q)return;
+function go(d){var c=q.querySelector('blockquote');var step=c.offsetWidth+16;var rtl=getComputedStyle(q).direction==='rtl';q.scrollBy({left:d*step*(rtl?-1:1),behavior:'smooth'});}
+document.getElementById('q-next').onclick=function(){go(1)};
+document.getElementById('q-prev').onclick=function(){go(-1)};})();
+</script>
 </body></html>
